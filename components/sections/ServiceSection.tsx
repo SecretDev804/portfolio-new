@@ -326,7 +326,9 @@ export default function ServiceSection() {
           left: 0;
           right: 0;
           bottom: 0;
-          background: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 100%);
+          background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
         }
 
         .service-container .container {
@@ -423,7 +425,7 @@ export default function ServiceSection() {
           display: flex;
           align-items: center;
           justify-content: center;
-          animation: spin 8s linear infinite;
+          
           color: var(--black);
         }
 
@@ -453,7 +455,7 @@ export default function ServiceSection() {
         .service-arrow-btn:hover {
           background: var(--primary);
           color: var(--black);
-          transform: scale(1.1);
+          transform: translateY(-50%) scale(1.1);
         }
 
         .service-arrow-btn .icon {
