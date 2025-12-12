@@ -6,11 +6,9 @@ import ScrollTop from '@/components/ScrollTop'
 import CursorTrail from '@/components/CursorTrail'
 import SettingsPanel from '@/components/SettingsPanel'
 import HeroSection from '@/components/sections/HeroSection'
-import SelectedWorksSection from '@/components/sections/SelectedWorksSection'
-import FeatureSection from '@/components/sections/FeatureSection'
 import ServiceSection from '@/components/sections/ServiceSection'
+import SelectedWorksSection from '@/components/sections/SelectedWorksSection'
 import ProcessSection from '@/components/sections/ProcessSection'
-import AboutSection from '@/components/sections/AboutSection'
 import ExperienceSection from '@/components/sections/ExperienceSection'
 import TechSkillsSection from '@/components/sections/TechSkillsSection'
 import AwardSection from '@/components/sections/AwardSection'
@@ -27,11 +25,9 @@ export default function Home() {
       <main id="wrapper">
         <Header />
         <HeroSection />
-        <SelectedWorksSection />
-        <FeatureSection />
         <ServiceSection />
+        <SelectedWorksSection />
         <ProcessSection />
-        <AboutSection />
         <ExperienceSection />
         <TechSkillsSection />
         <AwardSection />

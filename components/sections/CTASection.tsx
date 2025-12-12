@@ -50,35 +50,9 @@ export default function CTASection() {
                     <label className="tf-lable">Email <span className="text-primary">*</span></label>
                   </fieldset>
                 </div>
-                <div className="tf-grid-layout sm-col-2">
-                  <div className="nc-wrap">
-                    <p className="select-label fs-14 text-white-64 d-sm-none">Select an option <span className="text-primary">*</span></p>
-                    <div className="nice-select">
-                      <span className="current letter-space--1">You are interested in</span>
-                      <ul className="list">
-                        <li className="option disabled">-- Select an option --</li>
-                        <li className="option">Web Development</li>
-                        <li className="option">UI/UX Design</li>
-                        <li className="option">Digital Marketing</li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="nc-wrap">
-                    <p className="select-label fs-14 text-white-64 d-sm-none">Select your budget <span className="text-primary">*</span></p>
-                    <div className="nice-select">
-                      <span className="current letter-space--1">Budget in USD</span>
-                      <ul className="list">
-                        <li className="option disabled">-- Select your budget --</li>
-                        <li className="option">$0 – $100</li>
-                        <li className="option">$100 – $500</li>
-                        <li className="option">$500 – $1,000</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
                 <fieldset className="tf-field">
                   <input className="tf-input" type="text" placeholder="" required />
-                  <label className="tf-lable">Project details</label>
+                  <label className="tf-lable">Message</label>
                 </fieldset>
               </div>
               <div className="form-action">

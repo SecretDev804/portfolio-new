@@ -29,6 +29,8 @@ const services = [
 
 export default function ServiceSection() {
   const [activeIndex, setActiveIndex] = useState(0)
+  const [previousIndex, setPreviousIndex] = useState(0)
+  const [direction, setDirection] = useState<'next' | 'prev'>('next')
   const [isAnimating, setIsAnimating] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -36,23 +38,25 @@ export default function ServiceSection() {
   const accumulatedDelta = useRef(0)
   const boundaryDelta = useRef(0)
   const lastScrollY = useRef(0)
-  
+
   const SCROLL_THRESHOLD = 80
   const BOUNDARY_THRESHOLD = 120
 
   const goToService = useCallback((newIndex: number) => {
     if (isAnimating || newIndex < 0 || newIndex >= services.length) return false
     if (newIndex === activeIndex) return false
-    
+
     setIsAnimating(true)
+    setPreviousIndex(activeIndex)
+    setDirection(newIndex > activeIndex ? 'next' : 'prev')
     setActiveIndex(newIndex)
     accumulatedDelta.current = 0
     boundaryDelta.current = 0
-    
+
     setTimeout(() => {
       setIsAnimating(false)
-    }, 600)
-    
+    }, 700)
+
     return true
   }, [isAnimating, activeIndex])
 
@@ -196,10 +200,10 @@ export default function ServiceSection() {
             <div className="service-content">
               <div className="row align-items-center h-100">
                 <div className="col-lg-4">
-                  <div className="service-image-wrap" key={`img-${activeIndex}`}>
+                  <div className={`service-image-wrap ${direction}`} key={`img-${activeIndex}`}>
                     <div className="service-main-image">
-                      <img 
-                        src={currentService.mainImage} 
+                      <img
+                        src={currentService.mainImage}
                         alt={currentService.title}
                       />
                       {/* Spinning badge */}
@@ -208,15 +212,14 @@ export default function ServiceSection() {
                           <path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1 0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z"/>
                         </svg>
                       </div>
+                      {/* Arrow button */}
+                      <button
+                        className={`service-arrow-btn ${activeIndex === services.length - 1 ? 'prev' : 'next'}`}
+                        onClick={() => activeIndex === services.length - 1 ? handlePrev() : handleNext()}
+                      >
+                        <i className={`icon icon-arrow-long-${activeIndex === services.length - 1 ? 'left' : 'right'}`}></i>
+                      </button>
                     </div>
-                    
-                    {/* Arrow button */}
-                    <button 
-                      className={`service-arrow-btn ${activeIndex === services.length - 1 ? 'prev' : 'next'}`}
-                      onClick={() => activeIndex === services.length - 1 ? handlePrev() : handleNext()}
-                    >
-                      <i className={`icon icon-arrow-long-${activeIndex === services.length - 1 ? 'left' : 'right'}`}></i>
-                    </button>
                   </div>
                 </div>
                 
@@ -384,27 +387,45 @@ export default function ServiceSection() {
 
         .service-image-wrap {
           position: relative;
-          animation: slideInLeft 0.6s ease;
         }
 
-        @keyframes slideInLeft {
-          from { 
-            opacity: 0; 
-            transform: translateX(-30px); 
+        .service-image-wrap.next {
+          animation: slideInFromRight 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-image-wrap.prev {
+          animation: slideInFromLeft 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideInFromRight {
+          from {
+            opacity: 0;
+            transform: translateX(80px) scale(0.95);
           }
-          to { 
-            opacity: 1; 
-            transform: translateX(0); 
+          to {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+          }
+        }
+
+        @keyframes slideInFromLeft {
+          from {
+            opacity: 0;
+            transform: translateX(-80px) scale(0.95);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0) scale(1);
           }
         }
 
         .service-main-image {
           border-radius: 12px;
-          overflow: hidden;
+          overflow: visible;
           box-shadow: 0 20px 40px rgba(0,0,0,0.4);
           position: relative;
           aspect-ratio: 4/5;
-          max-height: 420px;
+          max-height: 540px;
         }
 
         .service-main-image img {
@@ -412,6 +433,7 @@ export default function ServiceSection() {
           height: 100%;
           object-fit: cover;
           display: block;
+          border-radius: 12px;
         }
 
         .service-badge {
@@ -436,13 +458,14 @@ export default function ServiceSection() {
 
         .service-arrow-btn {
           position: absolute;
-          bottom: -18px;
-          right: -18px;
-          width: 56px;
-          height: 56px;
+          top: 50%;
+          right: -55px;
+          transform: translateY(-50%);
+          width: 110px;
+          height: 110px;
           border-radius: 50%;
-          background: rgba(30, 30, 30, 0.95);
-          border: 1px solid rgba(255,255,255,0.15);
+          background: linear-gradient(135deg, rgba(60, 60, 60, 0.95) 0%, rgba(30, 30, 30, 0.98) 100%);
+          border: 1px solid rgba(255,255,255,0.1);
           color: var(--white);
           display: flex;
           align-items: center;
@@ -450,16 +473,17 @@ export default function ServiceSection() {
           cursor: pointer;
           transition: all 0.3s ease;
           z-index: 10;
+          box-shadow: 0 10px 40px rgba(0,0,0,0.4);
         }
 
         .service-arrow-btn:hover {
-          background: var(--primary);
-          color: var(--black);
-          transform: translateY(-50%) scale(1.1);
+          background: linear-gradient(135deg, rgba(80, 80, 80, 0.95) 0%, rgba(40, 40, 40, 0.98) 100%);
+          transform: translateY(-50%) scale(1.05);
+          box-shadow: 0 15px 50px rgba(0,0,0,0.5);
         }
 
         .service-arrow-btn .icon {
-          font-size: 18px;
+          font-size: 28px;
         }
 
         .service-info {

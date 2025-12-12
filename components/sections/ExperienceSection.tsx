@@ -71,6 +71,7 @@ export default function ExperienceSection() {
             <div
               key={index}
               className={`timeline-item ${index % 2 === 0 ? 'left' : 'right'}`}
+              style={{ transitionDelay: `${index * 0.15}s` }}
             >
               <div className="timeline-dot">
                 <span className="dot-inner"></span>
@@ -141,10 +142,11 @@ export default function ExperienceSection() {
 
         .timeline-item.animate-in {
           opacity: 1;
-          transform: translateY(0);
+          transform: translateX(0) translateY(0);
         }
 
         .timeline-item.left {
+          transform: translateX(-60px);
           left: 0;
           text-align: right;
           padding-right: 60px;
@@ -154,6 +156,7 @@ export default function ExperienceSection() {
           left: 50%;
           text-align: left;
           padding-left: 60px;
+          transform: translateX(60px);
         }
 
         .timeline-dot {
