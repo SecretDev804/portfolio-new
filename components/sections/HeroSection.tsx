@@ -1,3 +1,5 @@
+'use client'
+
 export default function HeroSection() {
   return (
     <div className="section-hero-v1">
@@ -15,11 +17,7 @@ export default function HeroSection() {
           <div className="row">
             <div className="col-md-8">
               <div className="col-left">
-                <ul className="tf-list vertical text-caption fw-medium">
-                  <li><a href="#" className="link effectFade fadeUp">WEB-DESIGNER</a></li>
-                  <li><a href="#" className="link effectFade fadeUp">BLOGER</a></li>
-                  <li><a href="#" className="link effectFade fadeUp">TREND ANALYST</a></li>
-                </ul>
+                <p className="hero-role">Senior Full Stack Developer</p>
                 <div className="davies-large">
                   <div className="effectFade fadeRotateX">
                     DAVIES<span className="text-primary">_</span>
@@ -51,6 +49,25 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
+
+      <style jsx>{`
+        .hero-role {
+          font-size: 14px;
+          font-weight: 600;
+          letter-spacing: 0.15em;
+          text-transform: uppercase;
+          color: var(--primary);
+          margin-bottom: 16px;
+          padding-left: 4px;
+        }
+
+        @media (max-width: 767px) {
+          .hero-role {
+            font-size: 12px;
+            margin-bottom: 12px;
+          }
+        }
+      `}</style>
     </div>
   )
 }

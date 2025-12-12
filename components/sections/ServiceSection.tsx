@@ -198,8 +198,9 @@ export default function ServiceSection() {
             </div>
 
             <div className="service-content">
-              <div className="row align-items-center h-100">
-                <div className="col-lg-4">
+              <div className="service-grid">
+                {/* Left - Main Image */}
+                <div className="service-col service-col-image">
                   <div className={`service-image-wrap ${direction}`} key={`img-${activeIndex}`}>
                     <div className="service-main-image">
                       <img
@@ -222,8 +223,9 @@ export default function ServiceSection() {
                     </div>
                   </div>
                 </div>
-                
-                <div className="col-lg-4">
+
+                {/* Center - Info */}
+                <div className="service-col service-col-info">
                   <div className="service-info" key={`info-${activeIndex}`}>
                     <h3 className="service-title">{currentService.title}</h3>
                     <p className="service-desc text-white-64">{currentService.description}</p>
@@ -239,11 +241,11 @@ export default function ServiceSection() {
                   </div>
                 </div>
 
-                <div className="col-lg-4">
-                  {/* Next/Previous Service Preview */}
+                {/* Right - Preview */}
+                <div className="service-col service-col-preview">
                   <div className="service-preview-wrap">
                     {nextService && (
-                      <div 
+                      <div
                         className="service-preview next"
                         onClick={() => handleNext()}
                       >
@@ -257,7 +259,7 @@ export default function ServiceSection() {
                       </div>
                     )}
                     {!nextService && prevService && (
-                      <div 
+                      <div
                         className="service-preview prev"
                         onClick={() => handlePrev()}
                       >
@@ -381,12 +383,34 @@ export default function ServiceSection() {
           min-height: 0;
         }
 
-        .service-content .row {
+        .service-grid {
+          display: grid;
+          grid-template-columns: 38% 32% 30%;
+          gap: 40px;
+          align-items: center;
           width: 100%;
+        }
+
+        .service-col {
+          display: flex;
+          align-items: center;
+        }
+
+        .service-col-image {
+          justify-content: flex-start;
+        }
+
+        .service-col-info {
+          justify-content: center;
+        }
+
+        .service-col-preview {
+          justify-content: flex-end;
         }
 
         .service-image-wrap {
           position: relative;
+          width: 100%;
         }
 
         .service-image-wrap.next {
@@ -532,7 +556,7 @@ export default function ServiceSection() {
 
         .service-preview-wrap {
           animation: slideInRight 0.6s ease;
-          padding-left: 20px;
+          width: 100%;
         }
 
         @keyframes slideInRight {
@@ -656,10 +680,14 @@ export default function ServiceSection() {
         }
 
         @media (max-width: 1199px) {
-          .service-preview-wrap {
+          .service-grid {
+            grid-template-columns: 45% 55%;
+          }
+
+          .service-col-preview {
             display: none;
           }
-          
+
           .service-info {
             padding: 0;
           }
@@ -669,17 +697,28 @@ export default function ServiceSection() {
           .service-layout {
             padding: 60px 0 40px;
           }
-          
+
+          .service-grid {
+            grid-template-columns: 1fr;
+            gap: 30px;
+          }
+
+          .service-col-image,
+          .service-col-info {
+            justify-content: center;
+          }
+
           .service-title {
             font-size: 28px;
           }
-          
+
           .service-image-wrap {
-            margin-bottom: 25px;
+            margin-bottom: 0;
+            max-width: 400px;
           }
-          
+
           .service-main-image {
-            max-height: 320px;
+            max-height: 400px;
           }
         }
 
@@ -689,17 +728,21 @@ export default function ServiceSection() {
             gap: 15px;
             align-items: flex-start;
           }
-          
+
           .service-title {
             font-size: 24px;
           }
-          
+
           .service-desc {
             font-size: 14px;
           }
-          
+
           .scroll-hint {
             display: none;
+          }
+
+          .service-main-image {
+            max-height: 350px;
           }
         }
       `}</style>

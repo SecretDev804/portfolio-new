@@ -1,6 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 'use client'
 
+import { useEffect, useRef } from 'react'
+
 const skillCategories = [
   {
     title: 'Languages',
@@ -85,25 +87,48 @@ const skillCategories = [
 ]
 
 export default function TechSkillsSection() {
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-in')
+          }
+        })
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+    )
+
+    const cards = sectionRef.current?.querySelectorAll('.skill-card')
+    cards?.forEach((card) => observer.observe(card))
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <section className="section-skills flat-spacing" id="skillsScroll">
-      <div className="container">
+    <section ref={sectionRef} className="section-skills" id="skillsScroll">
+      <div className="skills-bg">
+        <div className="bg-gradient"></div>
+        <div className="bg-grid"></div>
+      </div>
+
+      <div className="container position-relative">
         <div className="s-header text-center">
-          <h6 className="mini-title text-caption text-white-64 effectFade fadeUp">
-            TECHNICAL SKILLS
-          </h6>
-          <h2 className="text-display-2 fw-semibold letter-space--3 effectFade fadeUp">
+          <h6 className="mini-title">TECHNICAL SKILLS</h6>
+          <h2 className="title">
             A comprehensive toolkit for building <br className="d-none d-md-block" />
             modern, scalable applications
           </h2>
         </div>
-        
+
         <div className="skills-grid">
           {skillCategories.map((category, index) => (
-            <div 
-              key={category.title} 
-              className="skill-card effectFade fadeUp"
-              style={{ animationDelay: `${index * 0.1}s` }}
+            <div
+              key={category.title}
+              className="skill-card"
+              style={{ transitionDelay: `${index * 0.1}s` }}
             >
               <div className="skill-card-header">
                 <div className="skill-icon">
@@ -117,8 +142,12 @@ export default function TechSkillsSection() {
                 </div>
               </div>
               <div className="skill-tags">
-                {category.skills.map((skill) => (
-                  <span key={skill} className="skill-tag">
+                {category.skills.map((skill, i) => (
+                  <span
+                    key={skill}
+                    className="skill-tag"
+                    style={{ transitionDelay: `${i * 0.05}s` }}
+                  >
                     {skill}
                   </span>
                 ))}
@@ -127,41 +156,100 @@ export default function TechSkillsSection() {
           ))}
         </div>
       </div>
-      
+
       <style jsx>{`
         .section-skills {
           position: relative;
+          padding: 120px 0;
           overflow: hidden;
         }
-        
-        .section-skills .s-header {
-          margin-bottom: 60px;
+
+        .skills-bg {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 0;
         }
-        
+
+        .bg-gradient {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: linear-gradient(180deg,
+            rgba(7, 196, 44, 0.03) 0%,
+            transparent 30%,
+            transparent 70%,
+            rgba(7, 196, 44, 0.03) 100%
+          );
+        }
+
+        .bg-grid {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background-image:
+            linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+          background-size: 60px 60px;
+          mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+          -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+        }
+
+        .s-header {
+          margin-bottom: 60px;
+          position: relative;
+          z-index: 1;
+        }
+
+        .mini-title {
+          font-size: 13px;
+          font-weight: 600;
+          letter-spacing: 0.2em;
+          color: var(--primary);
+          margin-bottom: 16px;
+          text-transform: uppercase;
+        }
+
+        .title {
+          font-size: clamp(28px, 4vw, 42px);
+          font-weight: 600;
+          letter-spacing: -0.02em;
+          line-height: 1.3;
+          color: var(--white);
+        }
+
         .skills-grid {
           display: grid;
           grid-template-columns: repeat(1, 1fr);
           gap: 24px;
+          position: relative;
+          z-index: 1;
         }
-        
+
         @media (min-width: 576px) {
           .skills-grid {
             grid-template-columns: repeat(2, 1fr);
           }
         }
-        
+
         @media (min-width: 992px) {
           .skills-grid {
             grid-template-columns: repeat(3, 1fr);
           }
         }
-        
+
         @media (min-width: 1400px) {
           .skills-grid {
             grid-template-columns: repeat(4, 1fr);
           }
         }
-        
+
         .skill-card {
           background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
           border: 1px solid rgba(255,255,255,0.1);
@@ -170,8 +258,15 @@ export default function TechSkillsSection() {
           transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
           position: relative;
           overflow: hidden;
+          opacity: 0;
+          transform: translateY(30px);
         }
-        
+
+        .skill-card.animate-in {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
         .skill-card::before {
           content: '';
           position: absolute;
@@ -184,66 +279,66 @@ export default function TechSkillsSection() {
           transform-origin: left;
           transition: transform 0.4s ease;
         }
-        
+
         .skill-card:hover {
           border-color: var(--primary);
           transform: translateY(-4px);
-          box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+          box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 60px rgba(7, 196, 44, 0.1);
         }
-        
+
         .skill-card:hover::before {
           transform: scaleX(1);
         }
-        
+
         .skill-card-header {
           display: flex;
           align-items: flex-start;
           gap: 16px;
           margin-bottom: 24px;
         }
-        
+
         .skill-icon {
           width: 52px;
           height: 52px;
           border-radius: 14px;
-          background: linear-gradient(135deg, var(--primary) 0%, rgba(var(--primary-rgb), 0.6) 100%);
+          background: linear-gradient(135deg, var(--primary) 0%, rgba(7, 196, 44, 0.6) 100%);
           display: flex;
           align-items: center;
           justify-content: center;
           color: var(--black);
           flex-shrink: 0;
         }
-        
+
         .skill-icon :global(svg) {
           width: 26px;
           height: 26px;
         }
-        
+
         .skill-header-text {
           flex: 1;
           min-width: 0;
         }
-        
+
         .skill-title {
           font-size: 22px;
           font-weight: 600;
           margin: 0 0 4px 0;
           letter-spacing: -0.02em;
         }
-        
+
         .skill-count {
           font-size: 12px;
           font-weight: 500;
           letter-spacing: 0.05em;
           color: var(--primary);
         }
-        
+
         .skill-tags {
           display: flex;
           flex-wrap: wrap;
           gap: 8px;
         }
-        
+
         .skill-tag {
           padding: 8px 16px;
           background: rgba(255,255,255,0.06);
@@ -254,12 +349,28 @@ export default function TechSkillsSection() {
           transition: all 0.3s ease;
           cursor: default;
         }
-        
+
         .skill-tag:hover {
           background: var(--primary);
           color: var(--black);
           border-color: var(--primary);
           transform: scale(1.05);
+        }
+
+        @media (max-width: 991px) {
+          .section-skills {
+            padding: 80px 0;
+          }
+        }
+
+        @media (max-width: 767px) {
+          .section-skills {
+            padding: 60px 0;
+          }
+
+          .skill-card {
+            padding: 20px;
+          }
         }
       `}</style>
     </section>
